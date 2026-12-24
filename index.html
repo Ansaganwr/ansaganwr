@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3f5f8">
+  <title>Видео — список</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 18px 14px calc(24px + env(safe-area-inset-bottom)); background: #f3f5f8; color: #20242b; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .wrap { max-width: 760px; margin: 0 auto; }
+    header { margin: 4px 2px 18px; }
+    h1 { font-size: 24px; margin: 0 0 12px; font-weight: 750; }
+    #search { width: 100%; padding: 13px 15px; font-size: 16px; border: 1px solid #d8dee8; border-radius: 14px; background: white; outline: none; }
+    #search:focus { border-color: #78a6ff; box-shadow: 0 0 0 3px #e3edff; }
+    #count { color: #687385; font-size: 13px; margin: 10px 3px 0; }
+    .card { background: #fff; border: 1px solid #e8ebf0; border-radius: 17px; padding: 17px; margin-bottom: 13px; box-shadow: 0 2px 7px rgba(24, 39, 75, .045); }
+    h2 { font-size: 18px; line-height: 1.4; margin: 0 0 15px; font-weight: 700; overflow-wrap: anywhere; }
+    .buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 11px 9px; border: 0; border-radius: 12px; font-size: 15px; font-weight: 650; text-align: center; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .open { background: #2563eb; color: #fff; }
+    .copy { background: #16a34a; color: #fff; }
+    .btn:active { transform: scale(.98); filter: brightness(.96); }
+    .empty { text-align: center; color: #687385; padding: 24px 10px; display: none; }
+    @media (max-width: 380px) { body { padding-left: 10px; padding-right: 10px; } .card { padding: 14px; } .buttons { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>Список видео</h1>
+      <input id="search" type="search" placeholder="Поиск по названию…" autocomplete="off" aria-label="Поиск по названию">
+      <div id="count">Видео: 3</div>
+    </header>
+    <section id="cards">
+<article class="card" data-title="внутренняя сила и уверенность в себе">
+  <h2>Внутренняя сила и уверенность в себе</h2>
+  <div class="buttons">
+    <a class="btn open" href="https://rutube.ru/video/private/62ec32de68e4ce6bf8b1d00e8a9e4a3c/?p=vhgj0W0L0QXosXqqN3baVw" target="_blank" rel="noopener noreferrer">↗ Перейти</a>
+    <button class="btn copy" type="button" data-url="https://rutube.ru/video/private/62ec32de68e4ce6bf8b1d00e8a9e4a3c/?p=vhgj0W0L0QXosXqqN3baVw">▣ Скопировать ссылку</button>
+  </div>
+</article>
+<article class="card" data-title="волгоград 1 октября 2011">
+  <h2>Волгоград 1 октября 2011</h2>
+  <div class="buttons">
+    <a class="btn open" href="https://rutube.ru/video/private/2ed02654265ad549f011633a737a0717/?p=YJ4jLiE7yZUFk5DKeojnww" target="_blank" rel="noopener noreferrer">↗ Перейти</a>
+    <button class="btn copy" type="button" data-url="https://rutube.ru/video/private/2ed02654265ad549f011633a737a0717/?p=YJ4jLiE7yZUFk5DKeojnww">▣ Скопировать ссылку</button>
+  </div>
+</article>
+<article class="card" data-title="волгоград 10 июня 2006">
+  <h2>Волгоград 10 июня 2006</h2>
+  <div class="buttons">
+    <a class="btn open" href="https://rutube.ru/video/private/3300830add32b894f49482c45739c7a2/?p=oKn81veH46a0E4tlDV70fQ" target="_blank" rel="noopener noreferrer">↗ Перейти</a>
+    <button class="btn copy" type="button" data-url="https://rutube.ru/video/private/3300830add32b894f49482c45739c7a2/?p=oKn81veH46a0E4tlDV70fQ">▣ Скопировать ссылку</button>
+  </div>
+</article>
+    </section>
+    <div class="empty" id="empty">Ничего не найдено.</div>
+  </main>
+  <script>
+    const search = document.getElementById('search');
+    const cards = [...document.querySelectorAll('.card')];
+    const count = document.getElementById('count');
+    const empty = document.getElementById('empty');
+
+    search.addEventListener('input', () => {
+      const query = search.value.trim().toLocaleLowerCase();
+      let shown = 0;
+      cards.forEach(card => {
+        const match = card.dataset.title.includes(query);
+        card.style.display = match ? '' : 'none';
+        if (match) shown++;
+      });
+      count.textContent = query ? `Показано: ${shown} из ${cards.length}` : `Видео: ${cards.length}`;
+      empty.style.display = shown ? 'none' : 'block';
+    });
+
+    async function copyText(text) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const area = document.createElement('textarea');
+          area.value = text;
+          area.style.position = 'fixed';
+          area.style.opacity = '0';
+          area.style.left = '-9999px';
+          document.body.appendChild(area);
+          area.focus();
+          area.select();
+          const ok = document.execCommand('copy');
+          area.remove();
+          if (!ok) throw new Error('Copy command failed');
+        }
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    document.querySelectorAll('.copy').forEach(button => {
+      button.addEventListener('click', async () => {
+        const original = button.textContent;
+        const ok = await copyText(button.dataset.url);
+        button.textContent = ok ? '✓ Скопировано!' : 'Не удалось скопировать';
+        setTimeout(() => button.textContent = original, 1600);
+      });
+    });
+  </script>
+</body>
+</html>
