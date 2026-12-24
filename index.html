@@ -1,111 +1,111 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f3f5f8">
-  <title>Видео — список</title>
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; padding: 18px 14px calc(24px + env(safe-area-inset-bottom)); background: #f3f5f8; color: #20242b; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    .wrap { max-width: 760px; margin: 0 auto; }
-    header { margin: 4px 2px 18px; }
-    h1 { font-size: 24px; margin: 0 0 12px; font-weight: 750; }
-    #search { width: 100%; padding: 13px 15px; font-size: 16px; border: 1px solid #d8dee8; border-radius: 14px; background: white; outline: none; }
-    #search:focus { border-color: #78a6ff; box-shadow: 0 0 0 3px #e3edff; }
-    #count { color: #687385; font-size: 13px; margin: 10px 3px 0; }
-    .card { background: #fff; border: 1px solid #e8ebf0; border-radius: 17px; padding: 17px; margin-bottom: 13px; box-shadow: 0 2px 7px rgba(24, 39, 75, .045); }
-    h2 { font-size: 18px; line-height: 1.4; margin: 0 0 15px; font-weight: 700; overflow-wrap: anywhere; }
-    .buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .btn { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 11px 9px; border: 0; border-radius: 12px; font-size: 15px; font-weight: 650; text-align: center; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-    .open { background: #2563eb; color: #fff; }
-    .copy { background: #16a34a; color: #fff; }
-    .btn:active { transform: scale(.98); filter: brightness(.96); }
-    .empty { text-align: center; color: #687385; padding: 24px 10px; display: none; }
-    @media (max-width: 380px) { body { padding-left: 10px; padding-right: 10px; } .card { padding: 14px; } .buttons { grid-template-columns: 1fr; } }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>FIGHTER — Агат</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:#eee;font-family:monospace;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:14px}
+main{width:min(94vw,720px);text-align:center}
+h1{font-family:Georgia,serif;font-size:clamp(32px,8vw,58px);letter-spacing:5px;margin:0 0 3px;text-shadow:2px 2px #777}
+.sub{font-size:12px;letter-spacing:2px;color:#aaa;margin-bottom:12px}
+.frame{border:2px solid #777;background:#000;padding:8px;box-shadow:0 0 0 3px #222}
+canvas{display:block;width:100%;aspect-ratio:1/1;background:#000;image-rendering:pixelated;touch-action:none}
+.hud{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin:9px 2px;color:#eee}
+#message{min-height:24px;margin:9px 0;color:#ddd;font-size:13px}
+.controls{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+button{background:#171717;color:#eee;border:1px solid #aaa;padding:11px 16px;font: bold 14px monospace;min-width:54px;touch-action:none}
+button:active{background:#555}
+.help{font-size:11px;line-height:1.6;color:#999;margin-top:12px}
+</style>
 </head>
 <body>
-  <main class="wrap">
-    <header>
-      <h1>Список видео</h1>
-      <input id="search" type="search" placeholder="Поиск по названию…" autocomplete="off" aria-label="Поиск по названию">
-      <div id="count">Видео: 3</div>
-    </header>
-    <section id="cards">
-<article class="card" data-title="внутренняя сила и уверенность в себе">
-  <h2>Внутренняя сила и уверенность в себе</h2>
-  <div class="buttons">
-    <a class="btn open" href="https://rutube.ru/video/private/62ec32de68e4ce6bf8b1d00e8a9e4a3c/?p=vhgj0W0L0QXosXqqN3baVw" target="_blank" rel="noopener noreferrer">↗ Перейти</a>
-    <button class="btn copy" type="button" data-url="https://rutube.ru/video/private/62ec32de68e4ce6bf8b1d00e8a9e4a3c/?p=vhgj0W0L0QXosXqqN3baVw">▣ Скопировать ссылку</button>
-  </div>
-</article>
-<article class="card" data-title="волгоград 1 октября 2011">
-  <h2>Волгоград 1 октября 2011</h2>
-  <div class="buttons">
-    <a class="btn open" href="https://rutube.ru/video/private/2ed02654265ad549f011633a737a0717/?p=YJ4jLiE7yZUFk5DKeojnww" target="_blank" rel="noopener noreferrer">↗ Перейти</a>
-    <button class="btn copy" type="button" data-url="https://rutube.ru/video/private/2ed02654265ad549f011633a737a0717/?p=YJ4jLiE7yZUFk5DKeojnww">▣ Скопировать ссылку</button>
-  </div>
-</article>
-<article class="card" data-title="волгоград 10 июня 2006">
-  <h2>Волгоград 10 июня 2006</h2>
-  <div class="buttons">
-    <a class="btn open" href="https://rutube.ru/video/private/3300830add32b894f49482c45739c7a2/?p=oKn81veH46a0E4tlDV70fQ" target="_blank" rel="noopener noreferrer">↗ Перейти</a>
-    <button class="btn copy" type="button" data-url="https://rutube.ru/video/private/3300830add32b894f49482c45739c7a2/?p=oKn81veH46a0E4tlDV70fQ">▣ Скопировать ссылку</button>
-  </div>
-</article>
-    </section>
-    <div class="empty" id="empty">Ничего не найдено.</div>
-  </main>
-  <script>
-    const search = document.getElementById('search');
-    const cards = [...document.querySelectorAll('.card')];
-    const count = document.getElementById('count');
-    const empty = document.getElementById('empty');
-
-    search.addEventListener('input', () => {
-      const query = search.value.trim().toLocaleLowerCase();
-      let shown = 0;
-      cards.forEach(card => {
-        const match = card.dataset.title.includes(query);
-        card.style.display = match ? '' : 'none';
-        if (match) shown++;
-      });
-      count.textContent = query ? `Показано: ${shown} из ${cards.length}` : `Видео: ${cards.length}`;
-      empty.style.display = shown ? 'none' : 'block';
-    });
-
-    async function copyText(text) {
-      try {
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(text);
-        } else {
-          const area = document.createElement('textarea');
-          area.value = text;
-          area.style.position = 'fixed';
-          area.style.opacity = '0';
-          area.style.left = '-9999px';
-          document.body.appendChild(area);
-          area.focus();
-          area.select();
-          const ok = document.execCommand('copy');
-          area.remove();
-          if (!ok) throw new Error('Copy command failed');
-        }
-        return true;
-      } catch (e) {
-        return false;
-      }
-    }
-
-    document.querySelectorAll('.copy').forEach(button => {
-      button.addEventListener('click', async () => {
-        const original = button.textContent;
-        const ok = await copyText(button.dataset.url);
-        button.textContent = ok ? '✓ Скопировано!' : 'Не удалось скопировать';
-        setTimeout(() => button.textContent = original, 1600);
-      });
-    });
-  </script>
-</body>
-</html>
+<main>
+<h1>FIGHTER</h1><div class="sub">АГАТ • РЕТРО-АРКАДА</div>
+<div class="frame">
+<canvas id="game" width="240" height="240" aria-label="Игра Fighter"></canvas>
+<div class="hud"><span id="score">СЧЁТ 0000</span><span id="lives">♥ ♥ ♥</span><span id="level">УРОВЕНЬ 1</span></div>
+</div>
+<div id="message">Нажми «СТАРТ», чтобы начать</div>
+<div class="controls">
+<button id="left">◀</button><button id="fire">ОГОНЬ</button><button id="right">▶</button><button id="start">СТАРТ / ПАУЗА</button>
+</div>
+<div class="help">Клавиатура: ← → или A / D — движение, ПРОБЕЛ — выстрел, Enter — старт/пауза.<br>На телефоне используй экранные кнопки. Цель — сбивать летающие тарелки и набирать очки.</div>
+</main>
+<script>
+(()=>{
+const c=document.getElementById('game'),x=c.getContext('2d');
+x.imageSmoothingEnabled=false;
+const $=id=>document.getElementById(id);
+let ship,shots,enemies,stars,score,lives,level,running,paused,frame,spawn,terrain;
+const keys={left:false,right:false,fire:false};
+function reset(){
+ ship={x:120,y:207};shots=[];enemies=[];stars=Array.from({length:48},()=>({x:Math.random()*240,y:Math.random()*240,s:Math.random()<.8?1:2}));
+ score=0;lives=3;level=1;frame=0;spawn=0;terrain=0;running=true;paused=false;
+ $('message').textContent='Уничтожай тарелки! Береги корабль.';
+ updateHud();
+}
+function updateHud(){
+ $('score').textContent='СЧЁТ '+String(score).padStart(4,'0');
+ $('lives').textContent=Array.from({length:lives},()=> '✦').join(' ')||'—';
+ $('level').textContent='УРОВЕНЬ '+level;
+}
+function text(t,y,size=10){x.fillStyle='#eee';x.font=`${size}px monospace`;x.textAlign='center';x.fillText(t,120,y)}
+function drawShip(px,py){
+ x.fillStyle='#eee';x.fillRect(px-9,py+3,18,3);x.fillRect(px-6,py,12,4);x.fillRect(px-3,py-3,6,4);
+ x.fillRect(px-12,py+5,5,2);x.fillRect(px+7,py+5,5,2);
+ x.fillStyle='#000';x.fillRect(px-2,py+1,4,2);
+}
+function drawSaucer(e){
+ x.fillStyle='#eee';x.fillRect(e.x-8,e.y-1,16,3);x.fillRect(e.x-5,e.y-4,10,3);
+ x.fillRect(e.x-3,e.y-6,6,2);x.fillRect(e.x-11,e.y+1,3,2);x.fillRect(e.x+8,e.y+1,3,2);
+ x.fillStyle='#000';x.fillRect(e.x-2,e.y-3,2,2);x.fillRect(e.x+2,e.y-3,2,2);
+}
+function draw(){
+ x.fillStyle='#000';x.fillRect(0,0,240,240);
+ if(level===1){
+   // Горизонтальные линии и силуэты рельефа — по мотивам записи оригинала.
+   x.strokeStyle='#777';x.lineWidth=1;
+   for(let i=0;i<7;i++){let yy=93+i*18+(terrain%18);x.beginPath();x.moveTo(0,yy);x.lineTo(240,yy);x.stroke()}
+   for(let i=0;i<12;i++){let xx=(i*31-(terrain*1.2)%31+240)%240;let yy=89+Math.floor(i%3)*2;
+     x.fillStyle='#aaa';x.fillRect(xx,yy,2,2);x.fillRect(xx+2,yy-2,3,2);x.fillRect(xx+5,yy-1,2,2)}
+ } else {
+   stars.forEach(s=>{x.fillStyle='#aaa';x.fillRect(s.x,s.y,s.s,s.s)});
+ }
+ shots.forEach(b=>{x.fillStyle='#fff';x.fillRect(b.x-1,b.y-4,2,6)});
+ enemies.forEach(drawSaucer);drawShip(ship.x,ship.y);
+ if(!running){x.fillStyle='rgba(0,0,0,.68)';x.fillRect(0,0,240,240);text(lives?'FIGHTER':'ИГРА ОКОНЧЕНА',105,18);text(lives?'НАЖМИ ENTER':'ENTER — ЕЩЁ РАЗ',126,9)}
+}
+function endGame(){running=false;$('message').textContent='Игра окончена. Нажми «СТАРТ», чтобы сыграть ещё раз.'}
+function tick(){
+ if(running&&!paused){
+  frame++;terrain+=.65;
+  if(keys.left)ship.x=Math.max(13,ship.x-2.2);
+  if(keys.right)ship.x=Math.min(227,ship.x+2.2);
+  if(keys.fire&&frame%10===0)shots.push({x:ship.x,y:ship.y-8});
+  if(frame%700===0){level++;$('message').textContent='Уровень '+level+' — скорость противников увеличилась';}
+  spawn++;if(spawn>Math.max(24,78-level*5)){spawn=0;enemies.push({x:Math.random()*210+15,y:35,dx:(Math.random()-.5)*(1+level*.25),dy:.45+level*.12})}
+  shots.forEach(b=>b.y-=4);shots=shots.filter(b=>b.y>-5);
+  enemies.forEach(e=>{e.x+=e.dx;e.y+=e.dy;if(e.x<10||e.x>230)e.dx*=-1});
+  for(let i=enemies.length-1;i>=0;i--){
+   let e=enemies[i],hit=shots.findIndex(b=>Math.abs(b.x-e.x)<11&&Math.abs(b.y-e.y)<8);
+   if(hit>=0){shots.splice(hit,1);enemies.splice(i,1);score+=100;updateHud();continue}
+   if(Math.abs(e.x-ship.x)<13&&Math.abs(e.y-ship.y)<9){enemies.splice(i,1);lives--;updateHud();if(!lives)endGame()}
+   else if(e.y>245)enemies.splice(i,1);
+  }
+  if(level>1)stars.forEach(s=>{s.y+=s.s*.35;if(s.y>240){s.y=0;s.x=Math.random()*240}});
+ }
+ draw();requestAnimationFrame(tick);
+}
+function toggle(){if(!running){reset();return}paused=!paused;$('message').textContent=paused?'ПАУЗА':'Уничтожай тарелки!'}
+$('start').addEventListener('click',toggle);
+function hold(id,key){let b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();keys[key]=true;b.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>keys[key]=false))}
+hold('left','left');hold('right','right');hold('fire','fire');
+window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight',' ','Enter'].includes(e.key))e.preventDefault();if(e.key==='ArrowLeft'||e.key.toLowerCase()==='a')keys.left=true;if(e.key==='ArrowRight'||e.key.toLowerCase()==='d')keys.right=true;if(e.key===' ')keys.fire=true;if(e.key==='Enter')toggle()});
+window.addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key.toLowerCase()==='a')keys.left=false;if(e.key==='ArrowRight'||e.key.toLowerCase()==='d')keys.right=false;if(e.key===' ')keys.fire=false});
+reset();running=false;draw();tick();
+})();
+</script>
+</body></html>
